@@ -1,11 +1,9 @@
-@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
-
 /* ── Darken body when loading ── */
 body.body-loading::before {
   content: '';
   position: fixed;
   inset: 0;
-  background: rgba(13, 15, 17, 0.88);
+  background: rgba(11, 15, 20, 0.88);
   z-index: 9998;
   pointer-events: auto;
 }
@@ -29,20 +27,23 @@ body.body-loading::before {
   left: 50%;
   transform: translateX(-50%);
   pointer-events: auto;
-  font-family: 'Share Tech Mono', monospace;
+  font-family: 'Space Grotesk', 'Segoe UI', system-ui, sans-serif;
   font-size: 1.4rem;
-  font-weight: bold;
-  color: #0d6efd;
-  letter-spacing: 2px;
+  font-weight: 700;
+  color: #59d7c1;
+  letter-spacing: -0.04em;
   text-align: center;
-  background: rgba(13, 15, 17, 0.7);
+  background: rgba(11, 15, 20, 0.7);
   padding: 0.5rem 1.5rem;
-  border-radius: 6px;
-  border: 1px solid #2a2d30;
+  border: 1px solid rgba(255,255,255,0.09);
 }
 
 .loading-brand span {
-  color: #6c757d;
+  color: #93a4b7;
+  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.9rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 /* ── Phrase container centered ── */
@@ -54,18 +55,17 @@ body.body-loading::before {
   z-index: 10001;
   text-align: center;
   pointer-events: auto;
-  background: rgba(13, 15, 17, 0.8);
+  background: rgba(11, 15, 20, 0.8);
   padding: 1rem 2rem;
-  border-radius: 8px;
-  border: 1px solid #2a2d30;
+  border: 1px solid rgba(255,255,255,0.09);
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
 }
 
 #loading-phrase {
-  color: #0d6efd;
+  color: #59d7c1;
   font-size: 1.15rem;
-  font-family: 'Share Tech Mono', monospace;
+  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
   transition: opacity 0.35s ease;
 }
 
@@ -74,8 +74,8 @@ body.body-loading::before {
 }
 
 .loading-dots {
-  color: #0d6efd;
-  font-family: 'Share Tech Mono', monospace;
+  color: #59d7c1;
+  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
   font-size: 1.15rem;
 }
 
@@ -84,35 +84,35 @@ body.body-loading::before {
   pointer-events: none;
 }
 
-/* card header — hide text, show shimmer bar */
-.form-skeleton .card-header h2,
-.form-skeleton .card-header p {
+/* hero / eyebrow — hide text, show shimmer bar */
+.form-skeleton .hero .eyebrow,
+.form-skeleton .hero h1,
+.form-skeleton .hero p {
   opacity: 0;
 }
 
-.form-skeleton .card-header::after {
+.form-skeleton .hero::after {
   content: '';
   display: block;
-  height: 18px;
-  width: 50%;
-  background: linear-gradient(90deg, #2a2d30 25%, #3a3d40 50%, #2a2d30 75%);
+  height: 14px;
+  width: 40%;
+  background: linear-gradient(90deg, #1a1f24 25%, #252b32 50%, #1a1f24 75%);
   background-size: 200% 100%;
   animation: shimmer 1.5s ease-in-out infinite;
-  border-radius: 4px;
+  margin-top: -52px;
 }
 
 /* labels → shimmer blocks */
-.form-skeleton .form-label {
-  background: linear-gradient(90deg, #2a2d30 25%, #3a3d40 50%, #2a2d30 75%);
+.form-skeleton .form-label-custom {
+  background: linear-gradient(90deg, #1a1f24 25%, #252b32 50%, #1a1f24 75%);
   background-size: 200% 100%;
   animation: shimmer 1.5s ease-in-out infinite;
   color: transparent !important;
-  border-radius: 3px;
   display: inline-block;
-  height: 14px;
+  height: 12px;
   width: 35%;
   padding: 0 !important;
-  margin-bottom: 8px;
+  margin-bottom: 4px;
   pointer-events: none;
 }
 
@@ -120,7 +120,7 @@ body.body-loading::before {
 .form-skeleton input,
 .form-skeleton select,
 .form-skeleton textarea {
-  background: linear-gradient(90deg, #2a2d30 25%, #3a3d40 50%, #2a2d30 75%) !important;
+  background: linear-gradient(90deg, #1a1f24 25%, #252b32 50%, #1a1f24 75%) !important;
   background-size: 200% 100% !important;
   animation: shimmer 1.5s ease-in-out infinite !important;
   border: 1px solid transparent !important;
@@ -131,12 +131,12 @@ body.body-loading::before {
 }
 
 .form-skeleton textarea {
-  height: 80px !important;
+  height: 42px !important;
 }
 
-/* button → shimmer block tinted blue */
-.form-skeleton .btn {
-  background: linear-gradient(90deg, #0d6efd22 25%, #0d6efd44 50%, #0d6efd22 75%) !important;
+/* button → shimmer block tinted teal */
+.form-skeleton .btn-custom {
+  background: linear-gradient(90deg, #59d7c122 25%, #59d7c144 50%, #59d7c122 75%) !important;
   background-size: 200% 100% !important;
   animation: shimmer 1.5s ease-in-out infinite !important;
   border: 1px solid transparent !important;
@@ -146,9 +146,7 @@ body.body-loading::before {
 }
 
 /* hide help text, errors, and decorative elements */
-.form-skeleton .invalid-feedback,
-.form-skeleton .form-text,
-.form-skeleton small:not(.navbar-brand small):not(.badge) {
+.form-skeleton .field-errors {
   opacity: 0;
   pointer-events: none;
 }

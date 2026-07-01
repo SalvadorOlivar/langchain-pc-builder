@@ -82,5 +82,5 @@ class PCBuildForm(forms.Form):
     additional_notes = forms.CharField(
         label="Notas adicionales",
         required=False,
-        widget=forms.Textarea(attrs={"class": "form-control", "rows": 3, "placeholder": "Otras preferencias o restricciones..."}),
+        widget=forms.Textarea(attrs={"class": "form-control", "rows": 1, "placeholder": "Otras preferencias o restricciones..."}),
     )
