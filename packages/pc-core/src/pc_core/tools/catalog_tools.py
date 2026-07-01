@@ -2,7 +2,7 @@ from typing import Any
 
 from langchain_core.tools import tool
 
-from pc_agent.domain.catalog import CATALOG
+from pc_core.domain.catalog import CATALOG
 
 
 def _matches(value: str, query: str) -> bool:

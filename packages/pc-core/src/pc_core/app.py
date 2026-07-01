@@ -2,10 +2,10 @@ import os
 
 from dotenv import load_dotenv
 
-from pc_agent.config import AppConfig
-from pc_agent.domain.parser import parse_user_information
-from pc_agent.services.recommender import select_build
-from pc_agent.services.renderer import render_recommendation
+from pc_core.config import AppConfig
+from pc_core.domain.parser import parse_user_information
+from pc_core.services.recommender import select_build
+from pc_core.services.renderer import render_recommendation
 
 
 def run(user_information: str | None = None) -> str:

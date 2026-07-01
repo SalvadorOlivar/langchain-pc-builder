@@ -1,6 +1,6 @@
-from pc_agent.domain.catalog import REQUIRED_CATEGORIES
-from pc_agent.domain.models import UserRequest
-from pc_agent.services.recommender import BuildResult
+from pc_core.domain.catalog import REQUIRED_CATEGORIES
+from pc_core.domain.models import UserRequest
+from pc_core.services.recommender import BuildResult
 
 
 def render_recommendation(request: UserRequest, result: BuildResult) -> str:

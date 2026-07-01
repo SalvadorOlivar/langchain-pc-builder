@@ -1,15 +1,12 @@
 [project]
 name = "pc"
 version = "0.1.0"
-description = "Add your description here"
+description = "PC Catalog Agent — deterministric PC component recommender"
 readme = "README.md"
-requires-python = ">=3.14"
-dependencies = [
-    "dotenv>=0.9.9",
-    "langchain>=1.2.10",
-    "langchain-core>=1.2.16",
-    "langchain-ollama>=1.0.1",
-]
+requires-python = ">=3.12"
 
-[project.scripts]
-pc-agent = "pc_agent.api.cli:main"
+[tool.uv.workspace]
+members = [
+    "packages/*",
+    "apps/*",
+]
