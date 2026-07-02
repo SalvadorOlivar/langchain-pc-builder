@@ -146,7 +146,6 @@ Dataclass `UserRequest` que encapsula los requisitos del usuario:
 | Campo | Tipo | Descripción |
 |-------|------|-------------|
 | `budget` | `float \| None` | Presupuesto máximo en USD |
-| `region` | `str` | Código de región (`"US"`) |
 | `prefer_nvidia_gpu` | `bool` | Preferencia por GPU NVIDIA |
 | `prefer_amd_gpu` | `bool` | Preferencia por GPU AMD |
 | `disallow_amd_cpu` | `bool` | Excluir CPUs AMD |
@@ -172,7 +171,7 @@ Catálogo estático en memoria con **36 componentes** distribuidos en 8 categor�
 | `cooling` | 6 | Cooler Master, Arctic, Noctua, Corsair |
 
 Cada componente es un diccionario con campos como:
-- `name`, `category`, `brand`, `sku`, `price_usd`, `stock`, `region`
+- `name`, `category`, `brand`, `sku`, `price_usd`, `stock`
 - Campos específicos: `socket`, `cores`, `threads`, `vram_gb`, `capacity_gb`, `wattage`, `form_factor`
 - Puntuaciones: `gaming_score`, `workstation_score`, `general_score`
 
@@ -196,7 +195,7 @@ Reglas de extracción:
 - **RAM/Storage**: `(\d+)\s*(?:gb|gigas)\s*(?:ram|memory|storage|ssd|hd)`
 - **Uso**: detección de `gaming|juegos|jugar` vs `workstation|trabajo|edición|video|3d`
 
-Si no existe la variable de entorno `USER_INFORMATION`, usa el valor predeterminado de `config.py`.
+La variable de entorno `USER_INFORMATION` debe definirse en el entorno, o pasarse directamente a `run()`.
 
 ---
 
@@ -204,17 +203,17 @@ Si no existe la variable de entorno `USER_INFORMATION`, usa el valor predetermin
 
 Funciones decoradas con `@tool` de LangChain para ser usadas tanto por el agente LLM como por el recomendador determinista.
 
-### `get_available_components(category, region, max_price, limit)`
+### `get_available_components(category, max_price, limit)`
 
-- Filtra `CATALOG` por `category`, `region` y `stock > 0`
+- Filtra `CATALOG` por `category` y `stock > 0`
 - Aplica `max_price` si se especifica
 - Ordena por puntuación descendente según el uso (`gaming_score`, `workstation_score`, o `general_score`)
 - Retorna los `limit` mejores resultados
 
-### `search_catalog(query, region, limit)`
+### `search_catalog(query, limit)`
 
 - Búsqueda textual (case-insensitive) sobre `name`, `brand`, `category`, `sku`
-- Filtra por `stock > 0` y `region`
+- Filtra por `stock > 0`
 - Retorna resultados ordenados por nombre
 
 Ambas herramientas garantizan que **solo se devuelven componentes que existen físicamente en el catálogo**.
@@ -271,7 +270,7 @@ class BuildResult:
 
 Tres funciones que utilizan `ChatOllama` (modelo `llama3.1:8b`, temperatura 0):
 
-#### `run_build_agent(request, region)`
+#### `run_build_agent(request)`
 
 ```mermaid
 flowchart TD
@@ -365,7 +364,6 @@ Formulario Django con los siguientes campos:
 | Campo | Tipo | Opciones / Descripción |
 |-------|------|-----------------------|
 | `budget` | `DecimalField` | Presupuesto máximo ($) |
-| `region` | `ChoiceField` | `US` o `EU` |
 | `primary_use` | `ChoiceField` | `gaming`, `workstation`, o `(ninguno)` |
 | `prefer_nvidia_gpu` | `BooleanField` | Checkbox |
 | `disallow_amd_cpu` | `BooleanField` | Checkbox |
@@ -425,11 +423,11 @@ sequenceDiagram
     U->>CLI: uv run pc-agent
     CLI->>CLI: load_dotenv()
     CLI->>CLI: os.getenv("USER_INFORMATION")
-    CLI->>PARSER: parse_user_information(raw, region)
+    CLI->>PARSER: parse_user_information(raw)
     PARSER-->>CLI: UserRequest
     CLI->>REC: select_build(request)
     loop Por cada categoría
-        REC->>TOOL: get_available_components(category, region, ...)
+        REC->>TOOL: get_available_components(category, ...)
         TOOL->>CAT: filtrar CATALOG
         CAT-->>TOOL: componentes filtrados
         TOOL-->>REC: list[dict]
@@ -544,7 +542,7 @@ El sistema garantiza que ningún componente inventado es recomendado mediante tr
 
 | Variable | Fuente | Default | Descripción |
 |----------|--------|---------|-------------|
-| `USER_INFORMATION` | `.env` o entorno | Texto detallado (~$1500, gaming+edición) | Requisitos del usuario en texto libre (CLI) |
+| `USER_INFORMATION` | `.env` o entorno | — (obligatorio) | Requisitos del usuario en texto libre (CLI) |
 | `LANGCHAIN_TRACING` | `.env` | `true` | Habilita trazabilidad LangSmith |
 | `LANGSMITH_ENDPOINT` | `.env` | `https://eu.api.smith.langchain.com` | Endpoint de LangSmith |
 | `LANGSMITH_API_KEY` | `.env` | — | API key de LangSmith |
@@ -569,7 +567,6 @@ El sistema garantiza que ningún componente inventado es recomendado mediante tr
 - **Validación de compatibilidad básica**: no hay verificación de socket/chipset entre CPU y motherboard, ni cálculo de potencia PSU, ni compatibilidad de tamaño GPU/gabinete.
 - **Catálogo en memoria**: los 36 componentes están definidos en un archivo Python (`catalog.py`), no en una base de datos o API externa.
 - **Parser de texto simple**: las expresiones regulares cubren patrones comunes pero no todo el espectro de posible input del usuario.
-- **Región única**: solo hay datos poblados para `US`; la opción `EU` existe en el formulario web pero no tiene componentes en el catálogo.
 - **Sin tests unitarios**: no hay cobertura de pruebas automatizadas.
 - **Sin API HTTP**: solo CLI y web Django; no hay endpoint REST/GraphQL.
 - **Sin autenticación**: la web Django no tiene login ni sesiones de usuario.
@@ -581,7 +578,7 @@ El sistema garantiza que ningún componente inventado es recomendado mediante tr
 
 ### Agregar un nuevo componente al catálogo
 
-Editar `packages/pc-core/src/pc_core/domain/catalog.py` y agregar un diccionario con los campos obligatorios: `name`, `category`, `brand`, `sku`, `price_usd`, `stock`, `region`, más los campos específicos de la categoría.
+Editar `packages/pc-core/src/pc_core/domain/catalog.py` y agregar un diccionario con los campos obligatorios: `name`, `category`, `brand`, `sku`, `price_usd`, `stock`, más los campos específicos de la categoría.
 
 ### Agregar una nueva categoría
 

@@ -11,7 +11,7 @@ Objetivo principal:
 
 - Selección determinística de componentes (sin depender del LLM para decidir piezas).
 - Filtros de disponibilidad: solo `stock > 0`.
-- Salida con datos de negocio: `SKU`, `price_usd`, `stock`, `region`.
+- Salida con datos de negocio: `SKU`, `price_usd`, `stock`.
 - Restricciones de usuario soportadas:
   - preferencia por GPU NVIDIA,
   - exclusión de CPU AMD.
@@ -109,7 +109,7 @@ Relación: `services` consume `domain` + `tools`, pero no depende de `api`.
 ## Flujo de ejecución
 
 1. `main.py` llama `pc_agent.app.main()`.
-2. `app.run()` obtiene `USER_INFORMATION` (o usa valor por defecto).
+2. `app.run()` obtiene `USER_INFORMATION`.
 3. `domain.parser.parse_user_information()` crea `UserRequest`.
 4. `services.recommender.select_build()`:
    - pide pools de componentes por categoría,
@@ -142,8 +142,7 @@ Ejemplo:
 USER_INFORMATION=Budget: $1500
 ```
 
-Notas:
-- Si `USER_INFORMATION` no existe, se usa el ejemplo por defecto de `config.py`.
+Nota: `USER_INFORMATION` debe definirse en el entorno o pasarse directamente a `run()`.
 
 ---
 
@@ -197,8 +196,7 @@ Editar `pc_agent/domain/catalog.py`:
   - `brand`,
   - `sku`,
   - `price_usd`,
-  - `stock`,
-  - `region`.
+   - `stock`.
 
 ### Cambiar reglas de selección
 

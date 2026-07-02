@@ -1,12 +1,13 @@
 [project]
 name = "pc"
 version = "0.1.0"
-description = "PC Catalog Agent — deterministric PC component recommender"
+description = "PC Catalog Agent — deterministic PC component recommender"
 readme = "README.md"
 requires-python = ">=3.12"
-
-[tool.uv.workspace]
-members = [
-    "packages/*",
-    "apps/*",
+dependencies = [
+    "django>=5.1,<5.3",
+    "python-dotenv>=1.2",
+    "langchain-core>=1.2",
+    "langchain>=1.2",
+    "langchain-ollama>=1.0",
 ]
